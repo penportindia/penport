@@ -1218,19 +1218,6 @@ body[data-page="book-demo"] .container {
     }
 }
 
-.seo-breadcrumb {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    padding-top: 1.5rem;
-    font-size: 0.75rem;
-    color: var(--text-soft);
-}
-.seo-breadcrumb a {
-    color: var(--primary);
-    text-decoration: none;
-}
-
 :root {
     --layout-width: 88rem;
     --page-gutter: clamp(1rem, 4vw, 4rem);
@@ -1546,6 +1533,44 @@ body[data-page="home"] .contact-premium {
 .showcase-card:first-child h3 {
     font-size: clamp(2rem, 5vw, 4.25rem);
     letter-spacing: -.065em;
+}
+
+.school-ms-mark {
+    display: inline-block;
+    color: var(--accent);
+}
+
+.school-ms-letter {
+    position: relative;
+    display: inline-block;
+}
+
+.school-ms-cap {
+    position: absolute;
+    top: .23em;
+    right: -.16em;
+    width: .86em;
+    height: .48em;
+    transform: translateY(-100%) rotate(5deg);
+    background: linear-gradient(#e7a522, #e7a522) right .08em bottom .03em / .025em .27em no-repeat;
+    pointer-events: none;
+}
+
+.school-ms-cap::before,
+.school-ms-cap::after {
+    position: absolute;
+    background: var(--text-main);
+    content: "";
+}
+
+.school-ms-cap::before {
+    inset: 35% 20% 16%;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+}
+
+.school-ms-cap::after {
+    inset: 0 0 32%;
+    clip-path: polygon(50% 0, 100% 48%, 50% 100%, 0 48%);
 }
 
 .showcase-art,
@@ -2093,6 +2118,7 @@ body[data-page="home"] .company-hero h1 {
 }
 
 body[data-page="home"] .company-hero h1 strong {
+    color: var(--accent);
     font-family: inherit;
     font-weight: 800;
 }

@@ -2,7 +2,6 @@
 layout: blog-base
 ---
 {% assign minutes = content | strip_html | number_of_words | plus: 199 | divided_by: 200 | at_least: 1 %}
-<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span aria-hidden="true">/</span><a href="{{ '/blog/' | relative_url }}">Blog</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title | escape }}</span></nav>
 <div class="blog-reading-layout">
     <article class="blog-article">
         <header class="blog-article-header"><span class="blog-category">{{ page.category | escape }}</span><h1>{{ page.title | escape }}</h1><p class="blog-deck">{{ page.description | escape }}</p><div class="blog-meta"><span>By {{ page.author | escape }}</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d %b %Y' }}</time><span>{{ minutes }} min read</span></div></header>

@@ -28,7 +28,9 @@
             );
             cards.forEach((card) => { card.hidden = true; });
             matches.slice(0, limit).forEach((card) => { card.hidden = false; });
-            status.textContent = `${matches.length} ${matches.length === 1 ? 'article' : 'articles'}${query || category.value ? ' found' : ' to explore'}`;
+            status.textContent = query || category.value
+                ? `${matches.length} ${matches.length === 1 ? 'article' : 'articles'} found`
+                : '';
             listing.querySelector('.blog-empty').hidden = matches.length !== 0;
             more.hidden = matches.length <= limit;
         }
