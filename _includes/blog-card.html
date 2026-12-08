@@ -1,7 +1,9 @@
 {% assign minutes = include.post.content | strip_html | number_of_words | plus: 199 | divided_by: 200 | at_least: 1 %}
 {% capture search_text %}{{ include.post.title }} {{ include.post.description }} {{ include.post.tags | join: ' ' }}{% endcapture %}
 <article class="blog-card" data-blog-card data-category="{{ include.post.category | escape }}" data-search="{{ search_text | escape }}">
-    <a class="blog-card-image" href="{{ include.post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ include.post.image | default: '/assets/images/blog/insights.svg' | relative_url }}" data-fallback="{{ '/assets/images/blog/insights.svg' | relative_url }}" alt="" width="720" height="405" loading="lazy" decoding="async" /></a>
+    {% if include.post.image and include.post.image != '/assets/images/blog/insights.svg' %}
+    <a class="blog-card-image" href="{{ include.post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ include.post.image | relative_url }}" data-fallback="{{ '/assets/images/blog/insights.svg' | relative_url }}" alt="" width="720" height="405" loading="lazy" decoding="async" /></a>
+    {% endif %}
     <div class="blog-card-body">
         <span class="blog-category">{{ include.post.category | escape }}</span>
         <div class="blog-meta"><time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%d %b %Y' }}</time><span>{{ minutes }} min read</span></div>

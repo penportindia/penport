@@ -36,13 +36,12 @@ const GOOGLE_SCRIPT_URL =
     const todayValue = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
     dateField.min = todayValue;
 
-    const projectAlias = {
-        "Portfolio and Business Website": "Website Development"
-    };
-
     const selectedProject = new URLSearchParams(window.location.search).get("project");
     if (selectedProject) {
-        const wanted = projectAlias[selectedProject] || selectedProject;
+        const wanted =
+            selectedProject.toLowerCase() === "portfolio and business website"
+                ? "Website Development"
+                : selectedProject;
         const option = Array.from(fields.interestedProject.options).find(
             (item) => item.value.toLowerCase() === wanted.toLowerCase()
         );
@@ -223,16 +222,6 @@ const GOOGLE_SCRIPT_URL =
                 throw new Error(result.message || "Submission failed");
             }
 
-            if (result.whatsapp) {
-                sessionStorage.setItem(
-                    "penportWhatsappLinks",
-                    JSON.stringify({
-                        submissionId: result.submissionId || "",
-                        adminUrl: result.whatsapp.adminUrl || "",
-                        customerUrl: result.whatsapp.customerUrl || ""
-                    })
-                );
-            }
             form.reset();
             const id = encodeURIComponent(result.submissionId || "");
             window.location.href = id ? `thank-you.html?id=${id}` : "thank-you.html";

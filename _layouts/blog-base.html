@@ -32,23 +32,25 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/png" href="https://i.ibb.co/ym5yxYwM/Penport-logo-001.png" />
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=20261120" />
-    <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v=20261120-menu-icon" />
-    <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}?v=20261120-reader" />
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=20261208-quality" />
+    <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v=20261208-quality" />
+    <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}?v=20261208-editorial" />
     <link rel="alternate" type="application/atom+xml" title="Penport India Blog" href="{{ '/feed.xml' | relative_url }}" />
 </head>
 <body data-page="blog">
     <a class="blog-skip" href="#blogMain">Skip to content</a>
     <header class="site-masthead">
         <div class="site-masthead-inner">
-            <a class="site-wordmark" href="{{ '/index.html' | relative_url }}" aria-label="Penport India"><img src="https://i.ibb.co/ym5yxYwM/Penport-logo-001.png" alt="" width="40" height="40" decoding="async" /><span>enport <strong>India</strong></span></a>
+            <a class="site-wordmark" href="{{ '/index.html' | relative_url }}" aria-label="Penport India"><img src="https://i.ibb.co/ym5yxYwM/Penport-logo-001.png" alt="" width="40" height="40" decoding="async" /><span>enport <strong>INDIA</strong></span></a>
             <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="siteNavigation" aria-label="Menu" hidden><span class="site-menu-icon" aria-hidden="true"></span></button>
             <nav class="site-navigation" id="siteNavigation" aria-label="Page navigation">
-                <a href="{{ '/index.html' | relative_url }}">Home</a>
-                <a href="{{ '/catalogue.html' | relative_url }}">Explore</a>
-                <a href="{{ '/blog/' | relative_url }}" aria-current="page">Blog</a>
+                <div class="site-nav-links">
+                    <a href="{{ '/index.html' | relative_url }}">Home</a>
+                    <a href="{{ '/catalogue.html' | relative_url }}">Explore</a>
+                    <a href="{{ '/blog/' | relative_url }}" aria-current="page">Blog</a>
+                </div>
                 <a href="{{ '/book-demo.html' | relative_url }}" class="site-nav-cta">Book</a>
             </nav>
         </div>
@@ -57,18 +59,35 @@
     <footer class="site-footer">
         <div class="site-footer-inner">
             <div class="site-footer-identity">
-                <a href="{{ '/index.html' | relative_url }}">Penport India</a>
-                <p>&copy; 2025 Penport India</p>
+                <a class="site-wordmark" href="{{ '/index.html' | relative_url }}" aria-label="Penport India">
+                    <img src="https://i.ibb.co/ym5yxYwM/Penport-logo-001.png" alt="" width="40" height="40" loading="lazy" decoding="async" />
+                    <span>enport <strong>INDIA</strong></span>
+                </a>
             </div>
-            <nav aria-label="Footer navigation">
-                <a href="{{ '/catalogue.html' | relative_url }}">Explore</a>
-                <a href="{{ '/school-management-software.html' | relative_url }}">School MS</a>
-                <a href="{{ '/blog/' | relative_url }}">Blog</a>
-                <a href="{{ '/book-demo.html' | relative_url }}">Book</a>
-            </nav>
+            <address class="site-footer-addresses">
+                <div><strong>Main Office</strong><span>Duplex Colony, Anishabad, Patna 800002</span></div>
+                <div><strong>Innovation Hub</strong><span>Hanuman Nagar, Razabazar, Jehanabad-804408</span></div>
+            </address>
+            <section class="site-footer-service" aria-labelledby="footerServiceTitle">
+                <h2 id="footerServiceTitle">Our Service In</h2>
+                <ul aria-label="Service locations in Bihar">
+                    <li>Patna</li>
+                    <li>Gaya</li>
+                    <li>Jehanabad</li>
+                    <li>Aurangabad</li>
+                    <li>Rohtas</li>
+                    <li>Arwal</li>
+                    <li>Nalanda</li>
+                    <li>Nawada</li>
+                    <li>Jamui</li>
+                    <li>Arrah</li>
+                    <li>Buxar</li>
+                </ul>
+            </section>
+            <p class="site-footer-copyright">&copy; 2025 Penport India</p>
         </div>
     </footer>
-    <script src="{{ '/assets/js/main.js' | relative_url }}?v=20261120" defer></script>
+    <script src="{{ '/assets/js/main.js' | relative_url }}?v=20261208-quality" defer></script>
     <script src="{{ '/assets/js/blog.js' | relative_url }}?v=20261120-reader" defer></script>
 </body>
 </html>

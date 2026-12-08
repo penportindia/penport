@@ -1,4 +1,21 @@
 (function () {
+    document.querySelectorAll(".site-wordmark").forEach((wordmark) => {
+        const logo = wordmark.querySelector("img");
+        const label = wordmark.querySelector("span");
+        if (!logo || !label) return;
+
+        function showTextLogo() {
+            logo.hidden = true;
+            label.prepend("P");
+        }
+
+        if (logo.complete && !logo.naturalWidth) {
+            showTextLogo();
+        } else {
+            logo.addEventListener("error", showTextLogo, { once: true });
+        }
+    });
+
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const menu = document.querySelector(".site-menu-toggle");
     const navigation = document.getElementById("siteNavigation");
@@ -35,44 +52,6 @@
         document.querySelectorAll("[data-reveal], .blog-card, .showcase-card").forEach((element) => reveal.observe(element));
     }
 
-    const roleDisplay = document.querySelector(".profile-roles");
-    if (roleDisplay) {
-        const roles = Array.from(roleDisplay.children, (element) => element.textContent);
-        const activeRole = roleDisplay.firstElementChild;
-        let timer;
-
-        function startRoleAnimation() {
-            clearTimeout(timer);
-            activeRole.textContent = roles[0];
-            roleDisplay.classList.toggle("is-typing", !reduceMotion.matches);
-            if (reduceMotion.matches) return;
-
-            let index = 0;
-            let length = roles[0].length;
-            let deleting = true;
-
-            function typeRole() {
-                length += deleting ? -1 : 1;
-                activeRole.textContent = roles[index].slice(0, length);
-                let delay = deleting ? 65 : 105;
-                if (length === 0) {
-                    index = (index + 1) % roles.length;
-                    deleting = false;
-                    delay = 220;
-                } else if (length === roles[index].length) {
-                    deleting = true;
-                    delay = 1500;
-                }
-                timer = setTimeout(typeRole, delay);
-            }
-
-            timer = setTimeout(typeRole, 1500);
-        }
-
-        startRoleAnimation();
-        reduceMotion.addEventListener("change", startRoleAnimation);
-    }
-
     const projectDemos = [
         {
             title: "School ERP Management System",
@@ -80,24 +59,9 @@
             project: "School MS"
         },
         {
-            title: "Campaign Design Portfolio",
-            url: "https://www.youtube.com/embed/g8d15z4o5yA",
-            project: "Website Development"
-        },
-        {
-            title: "Custom Enterprise Software",
-            url: "https://www.youtube.com/embed/xJ6vRzU_4dE",
-            project: "Custom Software Development"
-        },
-        {
             title: "Smart ID Card Solutions",
             url: "https://drive.google.com/file/d/1rqNv5hwVHLTSgbDALQnN7UOfFu1-J7mC/preview",
             project: "ID Card Solution"
-        },
-        {
-            title: "HR Management System (Pro)",
-            url: "https://www.youtube.com/embed/Lw99S63YfJk",
-            project: "HR Management System"
         }
     ];
 
@@ -127,16 +91,13 @@
         if (!videoModal || !videoFrame) return;
         videoModal.classList.remove("open");
         videoModal.setAttribute("aria-hidden", "true");
-        videoFrame.src = "";
+        videoFrame.removeAttribute("src");
         document.body.style.overflow = "";
         if (lastFocusedElement) lastFocusedElement.focus();
     }
 
-    document.querySelectorAll(".open-demo").forEach((card) => {
-        card.addEventListener("click", (event) => {
-            if (event.target.closest("a")) return;
-            openVideoModal(card.dataset.id);
-        });
+    document.querySelectorAll(".open-demo").forEach((button) => {
+        button.addEventListener("click", () => openVideoModal(button.dataset.id));
     });
 
     closeVideo?.addEventListener("click", closeVideoModal);
