@@ -8,7 +8,14 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["index.html", "catalogue.html", "book-demo.html", "school-management-software.html", "thank-you.html"]
+PAGES = [
+    "index.html",
+    "catalogue.html",
+    "book-demo.html",
+    "school-management-software.html",
+    "become-a-partner/index.html",
+    "thank-you.html",
+]
 
 
 class Page(HTMLParser):
@@ -116,10 +123,13 @@ def main():
             url = urlsplit(link)
             if url.scheme or url.netloc:
                 continue
-            target = ROOT / unquote(url.path) if url.path else ROOT / filename
-            require(target.is_file() or (target.is_dir() and (target / "index.html").is_file()),
+            source_path = ROOT / filename
+            target = (source_path.parent / unquote(url.path)).resolve() if url.path else source_path
+            if target.is_dir():
+                target /= "index.html"
+            require(target.is_file(),
                     f"{filename}: missing local target {link}")
-            if url.fragment and target.name in PAGES:
+            if url.fragment and target.is_relative_to(ROOT) and target.relative_to(ROOT).as_posix() in PAGES:
                 target_page = Page()
                 target_page.feed(target.read_text(encoding="utf-8"))
                 require(unquote(url.fragment) in target_page.ids,
